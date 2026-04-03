@@ -1,0 +1,3 @@
+
+# added by Snowflake SnowSQL installer
+export PATH=Snowflake_warehouse:$PATH

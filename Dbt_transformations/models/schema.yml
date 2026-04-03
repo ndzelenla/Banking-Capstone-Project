@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Staging transactions from Kafka"
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+          
+  - name: stg_fraud_alerts
+    description: "Staging fraud alerts from Kafka"
+    columns:
+      - name: alert_id
+        tests:
+          - unique
+          - not_null
+          
+  - name: stg_daily_aggregates
+    description: "Staging daily aggregates from Kafka"
+    columns:
+      - name: aggregate_id
+        tests:
+          - unique
+          - not_null
+          
+  - name: mrt_transactions_fact
+    description: "Enriched transaction fact table"
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+          
+  - name: mrt_daily_transaction_summary
+    description: "Daily aggregated transaction metrics"
+    
+  - name: mrt_bank_performance
+    description: "Bank-level performance metrics"
+    
+  - name: mrt_fraud_analysis
+    description: "Fraud analysis and customer risk patterns"

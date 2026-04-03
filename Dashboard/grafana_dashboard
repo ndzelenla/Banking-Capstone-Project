@@ -1,0 +1,152 @@
+{
+  "dashboard": {
+    "title": "Bank Transaction Pipeline",
+    "tags": ["banking", "pipeline", "monitoring"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "Kafka Consumer Lag",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "kafka_consumer_lag",
+            "legendFormat": "{{topic}}"
+          }
+        ],
+        "yaxes": [
+          {
+            "format": "short",
+            "label": "Messages"
+          }
+        ],
+        "alert": {
+          "conditions": [
+            {
+              "evaluator": {
+                "params": [10000],
+                "type": "gt"
+              },
+              "operator": {
+                "type": "and"
+              },
+              "query": {
+                "params": ["A", "5m", "now"]
+              },
+              "reducer": {
+                "params": [],
+                "type": "avg"
+              },
+              "type": "query"
+            }
+          ],
+          "name": "High Kafka Lag",
+          "message": "Kafka consumer lag exceeds 10,000 messages"
+        }
+      },
+      {
+        "title": "End-to-End Latency",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "pipeline_latency_p95_seconds",
+            "legendFormat": "P95 Latency"
+          }
+        ],
+        "yaxes": [
+          {
+            "format": "s",
+            "label": "Seconds"
+          }
+        ],
+        "thresholds": [
+          {
+            "color": "green",
+            "value": 0
+          },
+          {
+            "color": "orange",
+            "value": 180
+          },
+          {
+            "color": "red",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "title": "Transaction Throughput",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "rate(bank_transactions_total[1m])",
+            "legendFormat": "TPS"
+          }
+        ],
+        "yaxes": [
+          {
+            "format": "short",
+            "label": "Transactions/sec"
+          }
+        ]
+      },
+      {
+        "title": "Fraud Alerts",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "rate(fraud_alerts_total[5m])",
+            "legendFormat": "Fraud Rate"
+          }
+        ]
+      },
+      {
+        "title": "Data Quality Score",
+        "type": "singlestat",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "data_quality_score"
+          }
+        ],
+        "valueName": "current",
+        "unit": "percent",
+        "thresholds": "90,95",
+        "colorBackground": true,
+        "sparkline": {
+          "show": true
+        }
+      },
+      {
+        "title": "Pipeline Health Status",
+        "type": "singlestat",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "pipeline_status"
+          }
+        ],
+        "valueName": "current",
+        "mappings": [
+          {
+            "text": "HEALTHY",
+            "value": 0
+          },
+          {
+            "text": "WARNING",
+            "value": 1
+          },
+          {
+            "text": "CRITICAL",
+            "value": 2
+          }
+        ],
+        "colorBackground": true,
+        "colorValue": true
+      }
+    ]
+  }
+}

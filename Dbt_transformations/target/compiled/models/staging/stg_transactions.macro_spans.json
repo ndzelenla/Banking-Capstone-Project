@@ -1,0 +1,54 @@
+[
+  {
+    "macro_span": {
+      "start": {
+        "line": 2,
+        "col": 1,
+        "index": 46
+      },
+      "stop": {
+        "line": 5,
+        "col": 5,
+        "index": 110
+      }
+    },
+    "expanded_span": {
+      "start": {
+        "line": 2,
+        "col": 1,
+        "index": 46
+      },
+      "stop": {
+        "line": 2,
+        "col": 1,
+        "index": 46
+      }
+    }
+  },
+  {
+    "macro_span": {
+      "start": {
+        "line": 20,
+        "col": 6,
+        "index": 353
+      },
+      "stop": {
+        "line": 20,
+        "col": 54,
+        "index": 401
+      }
+    },
+    "expanded_span": {
+      "start": {
+        "line": 17,
+        "col": 6,
+        "index": 289
+      },
+      "stop": {
+        "line": 17,
+        "col": 36,
+        "index": 319
+      }
+    }
+  }
+]

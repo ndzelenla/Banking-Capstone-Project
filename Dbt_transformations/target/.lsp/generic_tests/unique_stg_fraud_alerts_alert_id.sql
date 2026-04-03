@@ -1,0 +1,1 @@
+{{ test_unique(column_name="alert_id", model=get_where_subquery(ref('stg_fraud_alerts'))) }}

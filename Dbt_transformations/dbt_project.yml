@@ -1,0 +1,31 @@
+# dbt_project.yml
+name: 'bank_transactions'
+version: '1.0.0'
+config-version: 2
+
+profile: 'bank_transactions'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  bank_transactions:
+    staging:
+      +materialized: view
+      +schema: staging
+    mart:
+      +materialized: table
+      +schema: mart
+    
+    # Materialization settings
+    +materialized: table
+    +snowflake_warehouse: COMPUTE_WH

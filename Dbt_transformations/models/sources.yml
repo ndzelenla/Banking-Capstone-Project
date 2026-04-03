@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: kafka_stream
+    database: BANK_DATA
+    schema: DEV
+    tables:
+      - name: STG_TRANSACTIONS
+        description: "Raw transactions from Kafka"
+        columns:
+          - name: transaction_id
+            description: "Unique transaction identifier"
+          - name: customer_id
+            description: "Customer identifier"
+          - name: amount
+            description: "Transaction amount"
+          - name: is_fraud
+            description: "Flag indicating if transaction is fraudulent"
+          
+      - name: FRAUD_ALERTS
+        description: "Fraud alerts from Kafka"
+        columns:
+          - name: transaction_id
+            description: "Transaction that triggered fraud alert"
+          - name: fraud_score
+            description: "Fraud detection score (0-100)"
+          - name: status
+            description: "Alert status (PENDING, INVESTIGATED, RESOLVED)"
+          
+      - name: DAILY_AGGREGATES
+        description: "Daily aggregated metrics from Kafka"
+        columns:
+          - name: aggregate_id
+            description: "Unique aggregate identifier"
+          - name: bank_id
+            description: "Bank identifier"
+          - name: date
+            description: "Aggregation date"
+          - name: total_transactions
+            description: "Total number of transactions"
+          - name: total_volume
+            description: "Total transaction volume"

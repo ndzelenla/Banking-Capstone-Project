@@ -1,0 +1,94 @@
+# monitoring/alert_rules.yml
+groups:
+  - name: pipeline_alerts
+    interval: 30s
+    rules:
+      - alert: HighKafkaLag
+        expr: kafka_consumer_lag > 10000
+        for: 5m
+        labels:
+          severity: warning
+          component: kafka
+        annotations:
+          summary: "High Kafka consumer lag"
+          description: "Kafka consumer lag is {{ $value }} messages"
+
+      - alert: CriticalKafkaLag
+        expr: kafka_consumer_lag > 50000
+        for: 2m
+        labels:
+          severity: critical
+          component: kafka
+        annotations:
+          summary: "Critical Kafka consumer lag"
+          description: "Kafka consumer lag is {{ $value }} messages"
+
+      - alert: HighLatency
+        expr: pipeline_latency_p95_seconds > 180
+        for: 5m
+        labels:
+          severity: warning
+          component: latency
+        annotations:
+          summary: "High end-to-end latency"
+          description: "P95 latency is {{ $value }} seconds"
+
+      - alert: CriticalLatency
+        expr: pipeline_latency_p95_seconds > 300
+        for: 2m
+        labels:
+          severity: critical
+          component: latency
+        annotations:
+          summary: "Critical end-to-end latency"
+          description: "P95 latency is {{ $value }} seconds"
+
+      - alert: LowQualityScore
+        expr: data_quality_score < 95
+        for: 10m
+        labels:
+          severity: warning
+          component: quality
+        annotations:
+          summary: "Low data quality score"
+          description: "Quality score is {{ $value }}%"
+
+      - alert: CriticalQualityScore
+        expr: data_quality_score < 90
+        for: 5m
+        labels:
+          severity: critical
+          component: quality
+        annotations:
+          summary: "Critical data quality score"
+          description: "Quality score is {{ $value }}%"
+
+      - alert: PipelineDown
+        expr: pipeline_status == 2
+        for: 1m
+        labels:
+          severity: critical
+          component: pipeline
+        annotations:
+          summary: "Pipeline is in critical state"
+          description: "Pipeline health check failed"
+
+      - alert: NoTransactions
+        expr: rate(bank_transactions_total[5m]) == 0
+        for: 5m
+        labels:
+          severity: warning
+          component: throughput
+        annotations:
+          summary: "No transactions processed"
+          description: "No transactions in the last 5 minutes"
+
+      - alert: HighFraudRate
+        expr: rate(fraud_alerts_total[5m]) / rate(bank_transactions_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: fraud
+        annotations:
+          summary: "High fraud rate detected"
+          description: "Fraud rate is {{ $value | humanizePercentage }}"

@@ -1,0 +1,37 @@
+bank_transactions:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: COTQHRB-RB17604
+      user: NSAMMYY
+      password: Rewardsdenzel21
+      role: ACCOUNTADMIN
+      database: BANK_DATA
+      warehouse: COMPUTE_WH
+      schema: DEV
+      threads: 4
+      client_session_keep_alive: False
+    
+    prod:
+      type: snowflake
+      account: COTQHRB-RB17604
+      user: NSAMMYY
+      password: Rewardsdenzel21
+      role: ACCOUNTADMIN
+      database: BANK_DATA
+      warehouse: COMPUTE_WH
+      schema: PUBLIC
+      threads: 8
+      client_session_keep_alive: False
+    
+    ci:
+      type: snowflake
+      account: COTQHRB-RB17604
+      user: NSAMMYY
+      password: Rewardsdenzel21
+      role: ACCOUNTADMIN
+      database: BANK_DATA_CI
+      warehouse: COMPUTE_WH_CI
+      schema: CI
+      threads: 2

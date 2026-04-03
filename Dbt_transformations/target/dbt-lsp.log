@@ -1,0 +1,110 @@
+==================== 2026-04-01T18:31:02.771765Z | f6cf8ab4-457d-46f5-b6fa-6bb8079ed617 ====================
+18:31:02.771896 [info ]: Starting dbt LSP server
+18:31:02.771963 [info ]: Connecting to LSP client on port 8000
+18:31:02.776267 [info ]: Successfully connected to LSP client
+18:31:02.776318 [info ]: Creating LSP service...
+18:31:02.926935 [info ]: Creating LSP server...
+18:31:02.926960 [info ]: Starting LSP server...
+18:31:04.099291 [info ]: Loading profiles.yml
+18:31:04.270403 [info ]: Started loading project
+18:31:04.273320 [info ]: Loading profiles.yml
+18:31:04.306249 [debug]:    Started loading packages
+18:31:04.323647 [debug]:     Loaded [  0.02s] packages
+18:31:04.361577 [info ]: Started parsing
+18:31:04.481129 [info ]: Finished loading project [  0.21s]
+18:31:04.531049 [debug]: Finished parsing models\schema.yml [  0.02s]
+18:31:04.533080 [debug]: Finished parsing models\sources.yml [  0.00s]
+18:31:04.600929 [debug]: Finished parsing models\mart\mrt_bank_performance.sql [  0.05s]
+18:31:04.602622 [debug]: Finished parsing models\mart\mrt_daily_transaction_summary.sql [  0.00s]
+18:31:04.604432 [debug]: Finished parsing models\mart\mrt_fraud_analysis.sql [  0.00s]
+18:31:04.606020 [debug]: Finished parsing models\mart\mrt_transactions_fact.sql [  0.00s]
+18:31:04.608249 [debug]: Finished parsing models\staging\stg_daily_aggregates.sql [  0.00s]
+18:31:04.609869 [debug]: Finished parsing models\staging\stg_fraud_alerts.sql [  0.00s]
+18:31:04.670789 [debug]: Finished parsing models\staging\stg_transactions.sql [  0.06s]
+18:31:04.675597 [debug]: Finished parsing target\generic_tests\unique_mrt_transactions_fact_transaction_id.sql [  0.01s]
+18:31:04.678474 [debug]: Finished parsing target\generic_tests\not_null_mrt_transactions_fact_transaction_id.sql [  0.00s]
+18:31:04.680403 [debug]: Finished parsing target\generic_tests\unique_stg_daily_aggregates_aggregate_id.sql [  0.00s]
+18:31:04.681863 [debug]: Finished parsing target\generic_tests\not_null_stg_daily_aggregates_aggregate_id.sql [  0.00s]
+18:31:04.683107 [debug]: Finished parsing target\generic_tests\unique_stg_fraud_alerts_alert_id.sql [  0.00s]
+18:31:04.684291 [debug]: Finished parsing target\generic_tests\not_null_stg_fraud_alerts_alert_id.sql [  0.00s]
+18:31:04.685369 [debug]: Finished parsing target\generic_tests\not_null_stg_transactions_amount.sql [  0.00s]
+18:31:04.686631 [debug]: Finished parsing target\generic_tests\unique_stg_transactions_transaction_id.sql [  0.00s]
+18:31:04.698170 [debug]: Finished parsing target\generic_tests\not_null_stg_transactions_transaction_id.sql [  0.01s]
+18:31:04.716547 [info ]: Finished parsing [  0.35s]
+18:31:04.723124 [info ]: Cached model count updated: 7 models (estimate)
+18:31:04.723171 [info ]: Cached model count updated: 7 models (accurate)
+18:31:04.729094 [info ]: Started scheduling
+18:31:04.739761 [info ]: Finished scheduling [  0.01s]
+18:31:04.740790 [debug]: Compilation - 7 nodes selected: {"model.bank_transactions.mrt_bank_performance", "model.bank_transactions.mrt_daily_transaction_summary", "model.bank_transactions.mrt_fraud_analysis", "model.bank_transactions.mrt_transactions_fact", "model.bank_transactions.stg_daily_aggregates", "model.bank_transactions.stg_fraud_alerts", "model.bank_transactions.stg_transactions"}
+18:31:04.741359 [info ]: Started scheduling
+18:31:04.741578 [info ]: Finished scheduling [  0.00s]
+18:31:04.756392 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "BANK_DATA", schema: "DEV", table: "FRAUD_ALERTS" }) and interval: None
+18:31:04.756987 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "BANK_DATA", schema: "DEV", table: "STG_TRANSACTIONS" }) and interval: None
+18:31:04.757074 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "BANK_DATA", schema: "DEV", table: "DAILY_AGGREGATES" }) and interval: None
+18:31:04.775605 [info ]: Started downloading schemas
+18:31:06.757454 [debug]: Query executed on node unknown:
+describe table "BANK_DATA"."DEV"."DAILY_AGGREGATES"
+18:31:06.792999 [debug]: Query executed on node unknown:
+describe table "BANK_DATA"."DEV"."FRAUD_ALERTS"
+18:31:06.950366 [debug]: Query executed on node unknown:
+describe table "BANK_DATA"."DEV"."STG_TRANSACTIONS"
+18:31:07.511960 [info ]: Downloaded BANK_DATA.DEV.DAILY_AGGREGATES (schema)
+18:31:07.552014 [info ]: Downloaded BANK_DATA.DEV.FRAUD_ALERTS (schema)
+18:31:07.554610 [info ]: Downloaded BANK_DATA.DEV.STG_TRANSACTIONS (schema)
+18:31:08.106404 [info ]: Started building task graph
+18:31:08.119329 [info ]: Finished building task graph [  0.01s]
+18:31:08.142688 [info ]: Started rendering (7 nodes)
+18:31:08.147788 [info ]: Started model DEV_STAGING.stg_transactions
+18:31:08.153497 [debug]: Started rendering model DEV_STAGING.stg_transactions
+18:31:08.157184 [info ]: Started model DEV_STAGING.stg_fraud_alerts
+18:31:08.157228 [info ]: Finished downloading schemas [  3.38s]
+18:31:08.157237 [debug]: Started rendering model DEV_STAGING.stg_fraud_alerts
+18:31:08.157280 [info ]: Started model DEV_STAGING.stg_daily_aggregates
+18:31:08.157298 [debug]: Started rendering model DEV_STAGING.stg_daily_aggregates
+18:31:08.208386 [debug]: Compiled SQL for node model.bank_transactions.stg_daily_aggregates at target\.lsp\compiled\models\staging\stg_daily_aggregates.sql
+18:31:08.208391 [debug]: Compiled SQL for node model.bank_transactions.stg_transactions at target\.lsp\compiled\models\staging\stg_transactions.sql
+18:31:08.208435 [debug]: Compiled SQL for node model.bank_transactions.stg_fraud_alerts at target\.lsp\compiled\models\staging\stg_fraud_alerts.sql
+18:31:08.218293 [debug]: Finished rendering [  0.06s] model DEV_STAGING.stg_transactions [success]
+18:31:08.219029 [info ]: Started analyzing (7 nodes)
+18:31:08.219065 [debug]: Started analyzing model DEV_STAGING.stg_transactions
+18:31:08.219789 [debug]: Finished rendering [  0.06s] model DEV_STAGING.stg_fraud_alerts [success]
+18:31:08.219833 [debug]: Started analyzing model DEV_STAGING.stg_fraud_alerts
+18:31:08.219883 [debug]: Finished rendering [  0.06s] model DEV_STAGING.stg_daily_aggregates [success]
+18:31:08.219909 [debug]: Started analyzing model DEV_STAGING.stg_daily_aggregates
+18:31:08.588214 [info ]:  Succeeded [  0.43s] model DEV_STAGING.stg_daily_aggregates (view)
+18:31:08.589130 [debug]: Finished analyzing [  0.37s] model DEV_STAGING.stg_daily_aggregates [success]
+18:31:08.590151 [info ]:  Succeeded [  0.43s] model DEV_STAGING.stg_transactions (view)
+18:31:08.590313 [debug]: Finished analyzing [  0.37s] model DEV_STAGING.stg_transactions [success]
+18:31:08.590585 [info ]: Started model DEV_MART.mrt_daily_transaction_summary
+18:31:08.590628 [debug]: Started rendering model DEV_MART.mrt_daily_transaction_summary
+18:31:08.590696 [info ]:  Succeeded [  0.43s] model DEV_STAGING.stg_fraud_alerts (view)
+18:31:08.590732 [debug]: Finished analyzing [  0.37s] model DEV_STAGING.stg_fraud_alerts [success]
+18:31:08.590767 [info ]: Started model DEV_MART.mrt_fraud_analysis
+18:31:08.590784 [debug]: Started rendering model DEV_MART.mrt_fraud_analysis
+18:31:08.590828 [info ]: Started model DEV_MART.mrt_transactions_fact
+18:31:08.590846 [debug]: Started rendering model DEV_MART.mrt_transactions_fact
+18:31:08.590902 [info ]: Started model DEV_MART.mrt_bank_performance
+18:31:08.590921 [debug]: Started rendering model DEV_MART.mrt_bank_performance
+18:31:08.634433 [debug]: Compiled SQL for node model.bank_transactions.mrt_daily_transaction_summary at target\.lsp\compiled\models\mart\mrt_daily_transaction_summary.sql
+18:31:08.635246 [debug]: Finished rendering [  0.04s] model DEV_MART.mrt_daily_transaction_summary [success]
+18:31:08.635468 [debug]: Started analyzing model DEV_MART.mrt_daily_transaction_summary
+18:31:08.647325 [debug]: Compiled SQL for node model.bank_transactions.mrt_fraud_analysis at target\.lsp\compiled\models\mart\mrt_fraud_analysis.sql
+18:31:08.648037 [debug]: Compiled SQL for node model.bank_transactions.mrt_bank_performance at target\.lsp\compiled\models\mart\mrt_bank_performance.sql
+18:31:08.648778 [debug]: Finished rendering [  0.06s] model DEV_MART.mrt_fraud_analysis [success]
+18:31:08.648895 [debug]: Started analyzing model DEV_MART.mrt_fraud_analysis
+18:31:08.648975 [debug]: Finished rendering [  0.06s] model DEV_MART.mrt_bank_performance [success]
+18:31:08.649005 [debug]: Started analyzing model DEV_MART.mrt_bank_performance
+18:31:08.651817 [debug]: Compiled SQL for node model.bank_transactions.mrt_transactions_fact at target\.lsp\compiled\models\mart\mrt_transactions_fact.sql
+18:31:08.652571 [debug]: Finished rendering [  0.06s] model DEV_MART.mrt_transactions_fact [success]
+18:31:08.652608 [info ]: Finished rendering [  0.51s] (7 nodes, 0 skipped, 0 errors)
+18:31:08.652652 [debug]: Started analyzing model DEV_MART.mrt_transactions_fact
+18:31:08.919304 [info ]:  Succeeded [  0.33s] model DEV_MART.mrt_transactions_fact (table)
+18:31:08.919363 [debug]: Finished analyzing [  0.27s] model DEV_MART.mrt_transactions_fact [success]
+18:31:09.011258 [info ]:  Succeeded [  0.42s] model DEV_MART.mrt_fraud_analysis (view)
+18:31:09.011316 [debug]: Finished analyzing [  0.36s] model DEV_MART.mrt_fraud_analysis [success]
+18:31:09.015965 [info ]:  Succeeded [  0.42s] model DEV_MART.mrt_daily_transaction_summary (table)
+18:31:09.016018 [debug]: Finished analyzing [  0.38s] model DEV_MART.mrt_daily_transaction_summary [success]
+18:31:09.017070 [info ]:  Succeeded [  0.43s] model DEV_MART.mrt_bank_performance (table)
+18:31:09.017137 [debug]: Finished analyzing [  0.37s] model DEV_MART.mrt_bank_performance [success]
+18:31:09.017156 [info ]: Finished analyzing [  0.80s] (7 nodes, 0 skipped, 0 errors)
+18:31:09.067556 [info ]: Cached model count updated: 7 models (accurate)

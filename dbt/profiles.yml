@@ -1,0 +1,7 @@
+﻿prod:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /tmp/duckdb/banking.db
+      schema: main

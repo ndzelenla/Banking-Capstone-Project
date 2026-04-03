@@ -1,0 +1,49 @@
+﻿version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+
+  airflow-webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile-airflow
+    image: banking-airflow:latest
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql://airflow:airflow@postgres/airflow
+      - AIRFLOW__CORE__FERNET_KEY=FB0o_zt4e3ZiqGJ7H2LqO2qDz7RxKv_qHyF3CO4o0Ms=
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__DAGS_FOLDER=/opt/airflow/dags
+      - CONFLUENT_API_KEY=OMNMZWMSDRBCLTCM
+      - CONFLUENT_API_SECRET=cfltEFR5c3rTqWK2oypdpYadGCxg4dUFP+ecnPeUoPirQdl1HM/bGBpCsXtggBvA
+      - KAFKA_BOOTSTRAP_SERVERS=pkc-56d1g.eastus.azure.confluent.cloud:9092
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./dbt:/opt/airflow/dbt
+      - /tmp/curated:/tmp/curated
+    ports:
+      - "8080:8080"
+    command: webserver
+
+volumes:
+  postgres_data:
